@@ -1,0 +1,147 @@
+[
+  {
+    "file": "01_indus_office_supplies.pdf",
+    "invoice_no": "B002-2650",
+    "vendor": "Indus Office Supplies",
+    "issue_date": "2026-11-21",
+    "terms_days": 30,
+    "due_date": "2026-12-21",
+    "currency": "PKR",
+    "subtotal": "188800",
+    "tax_amount": "33984",
+    "total": "222784",
+    "iban": "PK94DEMOPKR0000000000102",
+    "lines": [
+      {
+        "description": "A4 copy paper (box of 5 reams)",
+        "qty": 20,
+        "unit_price": "6500"
+      },
+      {
+        "description": "Toner cartridge 85A",
+        "qty": 6,
+        "unit_price": "9800"
+      }
+    ],
+    "expected_checks_note": "Clean invoice: all checks pass",
+    "expected_flags": []
+  },
+  {
+    "file": "02_metro_packaging.pdf",
+    "invoice_no": "B005-2650",
+    "vendor": "Metro Packaging Co",
+    "issue_date": "2026-11-24",
+    "terms_days": 30,
+    "due_date": "2026-12-24",
+    "currency": "PKR",
+    "subtotal": "276500",
+    "tax_amount": "49770",
+    "total": "326270",
+    "iban": "PK25DEMOPKR0000000000105",
+    "lines": [
+      {
+        "description": "Corrugated cartons 18x12x10",
+        "qty": 1500,
+        "unit_price": "85"
+      },
+      {
+        "description": "Packing tape 2in",
+        "qty": 200,
+        "unit_price": "140"
+      },
+      {
+        "description": "Bubble wrap roll 50m",
+        "qty": 25,
+        "unit_price": "2200"
+      },
+      {
+        "description": "Pallet wrap film",
+        "qty": 40,
+        "unit_price": "1650"
+      }
+    ],
+    "expected_checks_note": "Clean invoice with several line items",
+    "expected_flags": []
+  },
+  {
+    "file": "03_gulshan_furniture.pdf",
+    "invoice_no": "B008-2650",
+    "vendor": "Gulshan Furniture Mart",
+    "issue_date": "2026-11-25",
+    "terms_days": 30,
+    "due_date": "2026-12-25",
+    "currency": "PKR",
+    "subtotal": "292000",
+    "tax_amount": "51840",
+    "total": "343840",
+    "iban": "PK46DEMOPKR0000000000108",
+    "lines": [
+      {
+        "description": "Office chair ergonomic",
+        "qty": 8,
+        "unit_price": "24500"
+      },
+      {
+        "description": "Meeting table 8-seater",
+        "qty": 1,
+        "unit_price": "96000"
+      }
+    ],
+    "expected_checks_note": "Tax math wrong: stated tax 51,840 but 18% of 292,000 = 52,560 (difference 720)",
+    "expected_flags": [
+      "tax_mismatch"
+    ]
+  },
+  {
+    "file": "04_bluepeak_cloud_usd.pdf",
+    "invoice_no": "B012-2650",
+    "vendor": "Bluepeak Cloud Software LLC",
+    "issue_date": "2026-11-26",
+    "terms_days": 15,
+    "due_date": "2026-12-11",
+    "currency": "USD",
+    "subtotal": "1450.00",
+    "tax_amount": "0.00",
+    "total": "1450.00",
+    "iban": "PK74DEMOUSD0000000000112",
+    "lines": [
+      {
+        "description": "Team plan - 25 seats, Dec 2026",
+        "qty": 25,
+        "unit_price": "48.00"
+      },
+      {
+        "description": "Storage add-on 1TB",
+        "qty": 1,
+        "unit_price": "250.00"
+      }
+    ],
+    "expected_checks_note": "Clean USD invoice (no Pakistani sales tax)",
+    "expected_flags": []
+  },
+  {
+    "file": "05_saddar_electronics_DUPLICATE.pdf",
+    "invoice_no": "SL-1042",
+    "vendor": "Saddar Electronics",
+    "issue_date": "2026-11-09",
+    "terms_days": 30,
+    "due_date": "2026-12-09",
+    "currency": "PKR",
+    "subtotal": "100000",
+    "tax_amount": "18000",
+    "total": "118000",
+    "iban": "PK47DEMOPKR0000000777999",
+    "lines": [
+      {
+        "description": "Supply of electronic items as per order",
+        "qty": 1,
+        "unit_price": "100000"
+      }
+    ],
+    "expected_checks_note": "Duplicate of SL-1042 already in ap_invoices.csv, AND bank IBAN differs from vendor master",
+    "expected_flags": [
+      "duplicate_invoice",
+      "bank_detail_change"
+    ]
+  }
+]

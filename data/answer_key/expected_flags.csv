@@ -1,0 +1,18 @@
+case,agent,entity,entity_id,expected,reason
+combined_payment,Reconciliation,bank_line,(see expected_matches),"Match 1 bank credit to 3 Bahria Foods invoices: FF-INV-0125, FF-INV-0126, FF-INV-0127",Customer paid several invoices with one transfer
+bank_charges,Reconciliation,invoice,FF-INV-0128,Matched as paid; post PKR 350 to Bank Charges,Short receipt within tolerance
+bank_charges,Reconciliation,invoice,FF-INV-0129,Matched as paid; post PKR 450 to Bank Charges,Short receipt within tolerance
+withholding_tax,Reconciliation,invoice,FF-INV-0130,Matched as paid; post PKR 32000 to Withholding Tax Receivable,Difference is beyond bank-charge tolerance but equals demo WHT on subtotal
+overpayment,Fraud Detection,invoice,FF-INV-0131,"Medium risk: rule 9 overpayment (+PKR 5,000); hold as customer credit",Paid more than invoiced
+partial_payment,Reconciliation,invoice,FF-INV-0136,Status partially_paid; remains overdue for the balance,Customer paid 50%
+partial_payment_prior,Reporting,invoice,FF-INV-0137,Balance due PKR 359664; aging bucket 61-90,40% paid before November
+outlier_amount,Fraud Detection,invoice,B004-2635,"Medium risk: rule 3 outlier (PKR 731,600 vs usual ~PKR 60,000)",Amount far above this vendor's history
+threshold_splitting,Fraud Detection,invoice,B009-2607; B009-2614,"Medium risk: rule 5 (two bills at 97% and 99% of PKR 500,000 approval limit in one month)",Possible splitting to avoid approval
+round_number_no_tax,Fraud Detection,invoice,B010-2607,"Low risk: rule 6 (PKR 300,000 exactly, no tax line)",Round amount with no tax
+unknown_vendor,Fraud Detection,invoice,RFC-0091,Medium risk: rule 4 (vendor not in vendor master),Possible ghost vendor
+weekend_payment,Fraud Detection,invoice,B005-2621 (bank line PKR-043),Low risk: rule 7 (payment on Sunday 22 Nov 2026),Timing anomaly
+unrecorded_transaction,Reconciliation,bank_line,(see expected_matches),Unmatched; propose entry to Rent Expense,STANDING ORDER RENT NOV-26
+unrecorded_transaction,Reconciliation,bank_line,(see expected_matches),Unmatched; propose entry to Bank Profit / Interest Income,PROFIT CREDITED
+unrecorded_transaction,Reconciliation,bank_line,(see expected_matches),Unmatched; propose entry to Bank Charges,SMS ALERT & SERVICE CHARGES
+tax_mismatch,Invoice + Fraud Detection,invoice,B008-2650 (PDF 03),"needs_review; rule 10 tax mismatch (stated 51,840 vs expected 52,560)",Tax amount wrong
+duplicate_invoice + bank_detail_change,Fraud Detection,invoice,SL-1042 (PDF 05),HIGH risk (80): rule 1 duplicate + rule 2 IBAN changed; recommend payment hold,Same vendor + invoice no. as CSV row dated 2026-11-03; IBAN on PDF PK47DEMOPKR0000000777999 vs master PK39DEMOPKR0000000000107

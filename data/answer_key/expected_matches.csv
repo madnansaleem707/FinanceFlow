@@ -1,0 +1,68 @@
+bank_line_id,account,date,amount,expected_status,invoice_nos,expected_rule,difference,post_difference_to,note
+PKR-001,PKR,2026-10-31,-85255,matched,B003-2621,exact,0,,
+PKR-002,PKR,2026-11-02,347510,matched,FF-INV-0102,exact,0,,
+PKR-003,PKR,2026-11-02,-250000,unmatched,,none,-250000,Rent Expense,"Rent auto-debit, no invoice: propose new ledger entry"
+PKR-004,PKR,2026-11-03,623040,matched,FF-INV-0117,exact,0,,
+PKR-005,PKR,2026-11-03,330990,matched,FF-INV-0121,amount_party,0,,
+PKR-006,PKR,2026-11-04,-73455,matched,B006-2614,amount_party,0,,
+PKR-007,PKR,2026-11-05,344560,matched,FF-INV-0122,exact,0,,
+PKR-008,PKR,2026-11-05,553420,matched,FF-INV-0124,amount_party,0,,
+PKR-009,PKR,2026-11-05,-240720,matched,B006-2621,exact,0,,
+PKR-010,PKR,2026-11-06,383500,matched,FF-INV-0104,exact,0,,
+PKR-011,PKR,2026-11-07,309750,matched,FF-INV-0114,exact,0,,
+PKR-012,PKR,2026-11-07,129800,matched,FF-INV-0120,exact,0,,
+PKR-013,PKR,2026-11-07,-224790,matched,B002-2614,exact,0,,
+PKR-014,PKR,2026-11-09,138060,matched,FF-INV-0105,exact,0,,
+PKR-015,PKR,2026-11-09,596490,matched,FF-INV-0112,amount_party,0,,
+PKR-016,PKR,2026-11-09,-87320,matched,B008-2607,exact,0,,
+PKR-017,PKR,2026-11-09,-44250,matched,B008-2614,exact,0,,
+PKR-018,PKR,2026-11-11,118000,matched,FF-INV-0110,exact,0,,
+PKR-019,PKR,2026-11-11,293470,matched,FF-INV-0128,tolerance,-350,Bank Charges,Received PKR 350 less than invoice: bank charge within tolerance
+PKR-020,PKR,2026-11-12,-189685,matched,B001-2607,exact,0,,
+PKR-021,PKR,2026-11-12,-187915,matched,B001-2614,amount_party,0,,
+PKR-022,PKR,2026-11-12,-96465,matched,B011-2614,exact,0,,
+PKR-023,PKR,2026-11-13,49560,matched,FF-INV-0111,exact,0,,
+PKR-024,PKR,2026-11-14,628350,matched,FF-INV-0109,amount_party,0,,
+PKR-025,PKR,2026-11-14,237180,matched,FF-INV-0118,amount_party,0,,
+PKR-026,PKR,2026-11-16,456660,matched,FF-INV-0101,exact,0,,
+PKR-027,PKR,2026-11-16,588820,matched,FF-INV-0103,amount_party,0,,
+PKR-028,PKR,2026-11-16,64900,matched,FF-INV-0107,exact,0,,
+PKR-029,PKR,2026-11-16,702100,matched,FF-INV-0115,amount_party,0,,
+PKR-030,PKR,2026-11-16,912000,matched,FF-INV-0130,llm_reasoning,-32000,Withholding Tax Receivable,Customer withheld 4% of subtotal (demo rate) = PKR 32000
+PKR-031,PKR,2026-11-16,-345740,matched,B002-2607,exact,0,,
+PKR-032,PKR,2026-11-18,1469690,matched,FF-INV-0125; FF-INV-0126; FF-INV-0127,one_to_many,0,,One transfer settles 3 invoices (subset-sum)
+PKR-033,PKR,2026-11-18,-312700,matched,B005-2614,exact,0,,
+PKR-034,PKR,2026-11-20,143960,matched,FF-INV-0119,exact,0,,
+PKR-035,PKR,2026-11-20,252800,matched,FF-INV-0131,exact_with_overpayment,5000,Customer Credit (overpayment),"Customer paid PKR 5,000 more than invoiced"
+PKR-036,PKR,2026-11-20,-337185,matched,B003-2607,exact,0,,
+PKR-037,PKR,2026-11-20,-107085,matched,B011-2621,amount_party,0,,
+PKR-038,PKR,2026-11-20,-59590,matched,B004-2628,exact,0,,
+PKR-039,PKR,2026-11-21,634840,matched,FF-INV-0113,exact,0,,
+PKR-040,PKR,2026-11-21,425980,matched,FF-INV-0116,exact,0,,
+PKR-041,PKR,2026-11-21,94990,matched,FF-INV-0123,exact,0,,
+PKR-042,PKR,2026-11-21,426120,matched,FF-INV-0129,tolerance,-450,Bank Charges,Received PKR 450 less than invoice: bank charge within tolerance
+PKR-043,PKR,2026-11-22,-113280,matched,B005-2621,exact,0,,
+PKR-044,PKR,2026-11-23,165200,matched,FF-INV-0106,amount_party,0,,
+PKR-045,PKR,2026-11-23,332760,matched,FF-INV-0108,exact,0,,
+PKR-046,PKR,2026-11-23,-352525,matched,B005-2607,amount_party,0,,
+PKR-047,PKR,2026-11-23,-80240,matched,B006-2607,exact,0,,
+PKR-048,PKR,2026-11-23,-400610,matched,B003-2614,exact,0,,
+PKR-049,PKR,2026-11-24,204730,partially_matched,FF-INV-0136,partial,0,,Part payment; balance PKR 204730 still overdue
+PKR-050,PKR,2026-11-24,-351935,matched,B011-2607,exact,0,,
+PKR-051,PKR,2026-11-26,-275825,matched,B002-2621,amount_party,0,,
+PKR-052,PKR,2026-11-26,-107675,matched,B001-2621,exact,0,,
+PKR-053,PKR,2026-11-26,-484980,matched,B009-2607,exact,0,,
+PKR-054,PKR,2026-11-27,-284380,matched,B007-2607,exact,0,,
+PKR-055,PKR,2026-11-30,18450,unmatched,,none,18450,Bank Profit / Interest Income,"Profit on balance, no invoice: propose new ledger entry"
+PKR-056,PKR,2026-11-30,-1250,unmatched,,none,-1250,Bank Charges,"Bank fee, no invoice: propose new ledger entry"
+USD-001,USD,2026-11-04,-1450.00,matched,B012-2607,exact,0,FX Loss,"Booked at 285.19, paid at 286.03: FX loss PKR 1218"
+USD-002,USD,2026-11-05,4200.00,matched,FF-INV-0146,exact,0,FX Gain,"Booked at 283.16, settled at 285.85: FX gain PKR 11298"
+USD-003,USD,2026-11-05,-15.00,unmatched,,none,-15.00,Bank Charges,"Bank fee, no invoice: propose new entry"
+USD-004,USD,2026-11-09,6850.00,matched,FF-INV-0147,exact,0,FX Gain,"Booked at 283.39, settled at 286.56: FX gain PKR 21715"
+USD-005,USD,2026-11-09,-15.00,unmatched,,none,-15.00,Bank Charges,"Bank fee, no invoice: propose new entry"
+USD-006,USD,2026-11-21,-1450.00,matched,B012-2614,exact,0,FX Gain,"Booked at 285.85, paid at 285.34: FX gain PKR 740"
+USD-007,USD,2026-11-25,3100.00,matched,FF-INV-0148,exact,0,FX Gain,"Booked at 284.42, settled at 285.01: FX gain PKR 1829"
+USD-008,USD,2026-11-25,-15.00,unmatched,,none,-15.00,Bank Charges,"Bank fee, no invoice: propose new entry"
+USD-009,USD,2026-11-26,9400.00,matched,FF-INV-0149,exact,0,FX Gain,"Booked at 284.41, settled at 285.03: FX gain PKR 5828"
+USD-010,USD,2026-11-26,-15.00,unmatched,,none,-15.00,Bank Charges,"Bank fee, no invoice: propose new entry"
+USD-011,USD,2026-11-30,-25.00,unmatched,,none,-25.00,Bank Charges,"Bank fee, no invoice: propose new ledger entry"

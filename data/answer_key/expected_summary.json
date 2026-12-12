@@ -1,0 +1,74 @@
+{
+  "company": "Demo Traders (Pvt) Ltd",
+  "period": "2026-11-01 to 2026-11-30",
+  "as_of": "2026-11-30",
+  "pkr_bank": {
+    "opening": "5000000",
+    "closing": "11882825",
+    "lines": 56
+  },
+  "usd_bank": {
+    "opening": "12000.00",
+    "closing": "32565.00",
+    "lines": 11
+  },
+  "counts": {
+    "vendors": 12,
+    "customers": 15,
+    "ar_invoices": 51,
+    "ap_invoices": 37,
+    "pdf_invoices": 5,
+    "ar_usd": 6,
+    "ar_overdue": 9,
+    "matched": 58,
+    "partially_matched": 1,
+    "unmatched": 8
+  },
+  "ar_aging": {
+    "PKR 1-30": "1227790",
+    "PKR 31-60": "410050",
+    "PKR 61-90": "788594",
+    "PKR 90+": "134520",
+    "PKR Current": "1918090",
+    "USD 1-30": "2750.00",
+    "USD Current": "5200.00"
+  },
+  "fx_cases": [
+    {
+      "invoice_no": "FF-INV-0146",
+      "direction": "receivable",
+      "fx_gain_loss_pkr": "11298"
+    },
+    {
+      "invoice_no": "FF-INV-0147",
+      "direction": "receivable",
+      "fx_gain_loss_pkr": "21715"
+    },
+    {
+      "invoice_no": "FF-INV-0148",
+      "direction": "receivable",
+      "fx_gain_loss_pkr": "1829"
+    },
+    {
+      "invoice_no": "FF-INV-0149",
+      "direction": "receivable",
+      "fx_gain_loss_pkr": "5828"
+    },
+    {
+      "invoice_no": "B012-2607",
+      "direction": "payable",
+      "fx_gain_loss_pkr": "-1218"
+    },
+    {
+      "invoice_no": "B012-2614",
+      "direction": "payable",
+      "fx_gain_loss_pkr": "740"
+    }
+  ],
+  "demo_parameters": {
+    "sales_tax_rate": "0.18",
+    "withholding_tax_rate": "0.04",
+    "approval_limit_pkr": "500000",
+    "reconciliation_tolerance_pkr": "500"
+  }
+}
