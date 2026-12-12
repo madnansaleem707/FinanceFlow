@@ -304,6 +304,22 @@ def _get_groq_key():
         return ""
 
 
+def _get_groq_model():
+    """Read the Groq model from environment or Streamlit secrets."""
+    import os
+
+    model = os.getenv("GROQ_MODEL", "").strip()
+
+    if not model:
+        try:
+            import streamlit as st
+            model = str(st.secrets.get("GROQ_MODEL", "")).strip()
+        except Exception:
+            model = ""
+
+    return model or "openai/gpt-oss-120b"
+
+
 
 def _groq_json(prompt, temperature=0.0, timeout=12):
     """Optional Groq JSON call with caching, retries and safe diagnostics."""
@@ -356,7 +372,7 @@ def _groq_json(prompt, temperature=0.0, timeout=12):
         return log_failure("Groq key unavailable")
 
     payload = {
-        "model": "llama-3.3-70b-versatile",
+        "model": _get_groq_model(),
         "temperature": temperature,
         "response_format": {"type": "json_object"},
         "messages": [
@@ -448,74 +464,74 @@ def _groq_json(prompt, temperature=0.0, timeout=12):
 
     return log_failure("Groq HTTP 429 after 2 retries")
 
-    """Optional Groq JSON call with a disk cache and cache-only fallback mode."""
-    import os
-    import json
-    import hashlib
-    cache_path = DATA / "ai_response_cache.json"
-    prompt_key = hashlib.sha256(str(prompt).encode("utf-8")).hexdigest()
-    try:
-        cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
-    except Exception:
-        cache = {}
-    if _AI_CACHE_ONLY:
-        result = cache.get(prompt_key)
-        event = {"agent": "Groq LLM", "message": "Used cached AI result." if result is not None else
-                 "Cached AI result unavailable; deterministic fallback used."}
-        _LLM_EVENTS.append(event)
-        if callable(_PROGRESS_CALLBACK):
-            try: _PROGRESS_CALLBACK(event)
-            except Exception: pass
-        return result
+    # """Optional Groq JSON call with a disk cache and cache-only fallback mode."""
+    # import os
+    # import json
+    # import hashlib
+    # cache_path = DATA / "ai_response_cache.json"
+    # prompt_key = hashlib.sha256(str(prompt).encode("utf-8")).hexdigest()
+    # try:
+    #     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    # except Exception:
+    #     cache = {}
+    # if _AI_CACHE_ONLY:
+    #     result = cache.get(prompt_key)
+    #     event = {"agent": "Groq LLM", "message": "Used cached AI result." if result is not None else
+    #              "Cached AI result unavailable; deterministic fallback used."}
+    #     _LLM_EVENTS.append(event)
+    #     if callable(_PROGRESS_CALLBACK):
+    #         try: _PROGRESS_CALLBACK(event)
+    #         except Exception: pass
+    #     return result
 
-    key = _get_groq_key()
-    if not key:
-        event = {"agent": "Groq LLM", "message": "Groq key unavailable; deterministic/cached fallback used."}
-        _LLM_EVENTS.append(event)
-        if callable(_PROGRESS_CALLBACK):
-            try: _PROGRESS_CALLBACK(event)
-            except Exception: pass
-        return cache.get(prompt_key)
+    # key = _get_groq_key()
+    # if not key:
+    #     event = {"agent": "Groq LLM", "message": "Groq key unavailable; deterministic/cached fallback used."}
+    #     _LLM_EVENTS.append(event)
+    #     if callable(_PROGRESS_CALLBACK):
+    #         try: _PROGRESS_CALLBACK(event)
+    #         except Exception: pass
+    #     return cache.get(prompt_key)
 
-    import urllib.request
-    payload = {
-        "model": "llama-3.3-70b-versatile",
-        "temperature": temperature,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": "Return valid JSON only. Never invent financial facts."},
-            {"role": "user", "content": prompt}
-        ]
-    }
-    request = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        method="POST"
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            body = json.loads(response.read().decode("utf-8"))
-        content = body["choices"][0]["message"]["content"]
-        result = json.loads(content)
-        cache[prompt_key] = result
-        try:
-            cache_path.write_text(json.dumps(cache, indent=2, default=str), encoding="utf-8")
-        except Exception:
-            pass
-        event = {"agent": "Groq LLM", "message": "Groq returned a validated JSON response; financial calculations remained code-based."}
-        _LLM_EVENTS.append(event)
-        if callable(_PROGRESS_CALLBACK):
-            try: _PROGRESS_CALLBACK(event)
-            except Exception: pass
-        return result
-    except Exception:
-        event = {"agent": "Groq LLM", "message": "Groq request failed; deterministic/cached fallback used."}
-        _LLM_EVENTS.append(event)
-        if callable(_PROGRESS_CALLBACK):
-            try: _PROGRESS_CALLBACK(event)
-            except Exception: pass
-        return cache.get(prompt_key)
+    # import urllib.request
+    # payload = {
+    #     "model": "llama-3.3-70b-versatile",
+    #     "temperature": temperature,
+    #     "response_format": {"type": "json_object"},
+    #     "messages": [
+    #         {"role": "system", "content": "Return valid JSON only. Never invent financial facts."},
+    #         {"role": "user", "content": prompt}
+    #     ]
+    # }
+    # request = urllib.request.Request(
+    #     "https://api.groq.com/openai/v1/chat/completions",
+    #     data=json.dumps(payload).encode("utf-8"),
+    #     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    #     method="POST"
+    # )
+    # try:
+    #     with urllib.request.urlopen(request, timeout=timeout) as response:
+    #         body = json.loads(response.read().decode("utf-8"))
+    #     content = body["choices"][0]["message"]["content"]
+    #     result = json.loads(content)
+    #     cache[prompt_key] = result
+    #     try:
+    #         cache_path.write_text(json.dumps(cache, indent=2, default=str), encoding="utf-8")
+    #     except Exception:
+    #         pass
+    #     event = {"agent": "Groq LLM", "message": "Groq returned a validated JSON response; financial calculations remained code-based."}
+    #     _LLM_EVENTS.append(event)
+    #     if callable(_PROGRESS_CALLBACK):
+    #         try: _PROGRESS_CALLBACK(event)
+    #         except Exception: pass
+    #     return result
+    # except Exception:
+    #     event = {"agent": "Groq LLM", "message": "Groq request failed; deterministic/cached fallback used."}
+    #     _LLM_EVENTS.append(event)
+    #     if callable(_PROGRESS_CALLBACK):
+    #         try: _PROGRESS_CALLBACK(event)
+    #         except Exception: pass
+    #     return cache.get(prompt_key)
 
 
 def _extract_pdf_details(pdf_dir, vendors):
